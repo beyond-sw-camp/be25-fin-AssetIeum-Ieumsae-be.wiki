@@ -11,7 +11,7 @@ Back End | Spring Boot → Docker image → Amazon ECR → EC2 Docker
 도메인 | https://assetieum.com
 CI/CD | GitHub Actions
 
-## Assetleum CI/CD 전체 흐름
+### Assetleum CI/CD 전체 흐름
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/89c1683f-5968-4397-b4f2-5bb738f34804" />
 Front End 자동 배포와 Back End ECR/Auto Scaling 배포 흐름
 
