@@ -204,10 +204,7 @@ Docker 이미지 배포: GitHub Actions → ECR → EC2/Auto Scaling
 | 트래픽 전환 | 새 인스턴스가 ALB Health Check 를 통과한 뒤 Target Group 에서 트래픽 수신 |
 | 환경변수 | Parameter Store → User Data/배포 스크립트 → .env 생성 |
 | 자동 복구 | ASG Self-Healing 으로 비정상 EC2 대체 |
-| 스케일링 | CloudWatch CPU Alarm 기반 Scale Out/Scale In  
-Target CPU: 60%
-Instance Warmup: 300초
-Min/Desired/Max: 1 / 1 / 3 |
+| 스케일링 | CloudWatch CPU Alarm 기반 Scale Out/Scale In<br>Target CPU: 60%<br>Instance Warmup: 300초<br>Min/Desired/Max: 1 / 1 / 3 |
 
 ### 3.5 롤백 계획
 
