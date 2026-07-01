@@ -19,7 +19,7 @@ Front End 자동 배포와 Back End ECR/Auto Scaling 배포 흐름
 
 정적 웹 배포: GitHub Actions → S3 → CloudFront
 
-## 2.1 프론트엔드 배포 프로세스
+### 2.1 프론트엔드 배포 프로세스
 
 1. 프론트엔드 코드 수정 후 GitHub 배포 브랜치에 Commit 및 Push
 2. GitHub Actions를 통한 소스 코드 불러오기 및 빌드 환경 구성
@@ -30,7 +30,7 @@ Front End 자동 배포와 Back End ECR/Auto Scaling 배포 흐름
 7. 운영 프론트엔드 접속 및 주요 화면 표시 확인
 8. 백엔드 API 및 실시간 알림 연결 상태 확인
 
-## 2.2 배포 전략
+### 2.2 배포 전략
 
 | 항목 | 계획 |
 | --- | --- |
@@ -41,7 +41,7 @@ Front End 자동 배포와 Back End ECR/Auto Scaling 배포 흐름
 | 롤백 | 이전 빌드 재업로드 절차: GitHub Actions의 Backend Rollback workflow를 수동 실행하여 이전 ECR 이미지 태그를 latest로 재태깅한 뒤 ASG Instance Refresh를 수행한다. <br> 담당자: 배포 권한을 가진 백엔드/인프라 담당자 |
 | 배포 로그 | GitHub Actions 실행 로그와 EC2의 Docker 실행 로그를 통해 배포 결과를 확인하며, 배포 실패 시 컨테이너 상태와 최근 Docker 로그(최대 200줄)를 출력하여 원인 분석이 가능하도록 구성 |
 
-## 2.3 보안 및 환경변수
+### 2.3 보안 및 환경변수
 
 - AWS 인증 방식: Access Key (GitHub Secret)
 - GitHub Secrets/Variables 에는 실제 값만 저장하고 워크플로 파일에 민감 정보를 직접 작성하지 않습니다.
@@ -49,7 +49,7 @@ Front End 자동 배포와 Back End ECR/Auto Scaling 배포 흐름
 - VITE_SSE_BASE_URL: https://api.assetieum.com//api/v1
 - S3 와 CloudFront 작업에 필요한 최소 IAM 권한 범위: AmazonS3FullAccess, AmazonEC2ContainerRegistryReadOnly, AmazonSSMManagedInstanceCore
 
-## 2.4 프론트엔드 GitHub Actions 템플릿
+### 2.4 프론트엔드 GitHub Actions 템플릿
 
 아래 값은 실제 리소스 정보로 교체해야 실행할 수 있습니다.
 
@@ -170,7 +170,7 @@ jobs:
 
 Docker 이미지 배포: GitHub Actions → ECR → EC2/Auto Scaling
 
-## 3.1 현재 상태와 목표 상태
+### 3.1 현재 상태와 목표 상태
 
 | 구분 | 현재 확인 내용 | 계획서 반영 |
 | --- | --- | --- |
@@ -179,7 +179,7 @@ Docker 이미지 배포: GitHub Actions → ECR → EC2/Auto Scaling
 | EC2 실행 | ECR 이미지를 pull 하여 docker-compose 로 실행 | 자동화 유지 |
 | Auto Scaling 반영 | ASG Instance Refresh 전환 준비 | 현재 방식 |
 
-## 3.2  백엔드 배포 프로세스
+### 3.2  백엔드 배포 프로세스
 
 1. 백엔드 코드 수정 후 GitHub 배포 브랜치에 Commit 및 Push
 2. GitHub Actions를 통한 코드 빌드 및 테스트
@@ -193,9 +193,9 @@ Docker 이미지 배포: GitHub Actions → ECR → EC2/Auto Scaling
 10. 정상 확인 후 기존 EC2 인스턴스 순차 교체
 11. 배포 완료 후 API, Redis, RDS, S3 파일 업로드 기능 확인
 
-## 3.3 Back End 배포 전략 및 운영 기준
+### 3.3 Back End 배포 전략 및 운영 기준
 
-## 3.4 배포 전략
+### 3.4 배포 전략
 
 | 항목 | 계획 |
 | --- | --- |
@@ -209,7 +209,7 @@ Target CPU: 60%
 Instance Warmup: 300초
 Min/Desired/Max: 1 / 1 / 3 |
 
-## 3.5 롤백 계획
+### 3.5 롤백 계획
 
 | 단계 | 필요 내용 |
 | --- | --- |
@@ -219,7 +219,7 @@ Min/Desired/Max: 1 / 1 / 3 |
 | 4. 검증 | Health Check, 로그인, 핵심 API, 파일 업로드, Redis 연결 정상 여부 확인 |
 | 5. 실패 대응 | Workflow 실패 시 로그 확인, 필요 시 기존 정상 SHA로 재실행 |
 
-## 3.6 보안 관리
+### 3.6 보안 관리
 
 - GitHub Actions 배포 인증 정보의 GitHub Secrets 저장 및 외부 노출 방지
 - 배포 작업에 필요한 AWS 권한만 최소 범위로 부여
@@ -232,7 +232,7 @@ Min/Desired/Max: 1 / 1 / 3 |
 - 배포 및 서버 접근 기록 확인을 위한 로그 관리
 - Access Key와 비밀번호 등 인증 정보의 주기적인 점검 및 변경
 
-## 3.7 Back End GitHub Actions 템플릿 - Build & ECR Push
+### 3.7 Back End GitHub Actions 템플릿 - Build & ECR Push
 
 ```
 name: Backend Deploy
@@ -361,7 +361,7 @@ jobs:
 
 ## **4. Back End 서버 반영 단계**
 
-## 4.1 ASG Instance Refresh
+### 4.1 ASG Instance Refresh
 
 Launch Template/User Data 가 새 이미지 태그를 읽어 실행할 수 있어야 합니다. 이미지 참조 갱신이 빠지면 새 EC2 도 이전 이미지를 실행할 수 있습니다.
 
@@ -374,7 +374,7 @@ Launch Template/User Data 가 새 이미지 태그를 읽어 실행할 수 있�
 
 ```
 
-### 4.3 EC2 부팅/배포 스크립트 필수 항목
+### 4.2 EC2 부팅/배포 스크립트 필수 항목
 
 | 순서 | EC2에서 수행할 작업 |
 | --- | --- |
